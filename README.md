@@ -55,7 +55,7 @@ TaskFlow/
 │   ├── task.py
 │   ├── task_manager.py
 │   └── database.py
-├── test/
+├── tests/
 │   └── test_task_manager.py
 ├── .gitignore
 └── README.md
@@ -100,7 +100,7 @@ Automated testing was implemented using Python's unittest framework.
 To execute the tests, run:
 
 ```bash
-python test/test_task_manager.py
+python tests/test_task_manager.py
 ```
 
 ### Test Results
@@ -140,5 +140,9 @@ TaskFlow is designed for local, single-user operation. User authentication, onli
 ## Author
 
 Ahmed Movla
+
+Group: M636I
+
+Major: Data Analytics
 
 Individual Software Engineering Project

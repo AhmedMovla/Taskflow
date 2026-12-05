@@ -109,3 +109,11 @@
 **Postconditions:** The task is permanently removed if deletion is confirmed. Otherwise, it remains unchanged.
 
 **Related Requirements:** FR-10.
+
+## Use Case Diagram
+
+![Use Case Diagram](../diagrams/use_case.png)
+
+The diagram illustrates the interactions between the
+user and TaskFlow. It defines the system boundary
+and identifies the nine supported use cases.
