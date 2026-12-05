@@ -1,0 +1,41 @@
+classDiagram
+    class Task {
+        +int id
+        +str title
+        +str description
+        +str assignee
+        +str priority
+        +str status
+        +str created_at
+    }
+
+    class TaskManager {
+        -Database database
+        +create_task()
+        +get_all_tasks()
+        +get_task()
+        +assign_task()
+        +change_priority()
+        +change_status()
+        +edit_task()
+        +delete_task()
+    }
+
+    class Database {
+        -str db_path
+        +initialize()
+        +execute()
+        +fetch_one()
+        +fetch_all()
+    }
+
+    class CLI {
+        -TaskManager manager
+        +run()
+        +display_menu()
+        +handle_input()
+    }
+
+    CLI --> TaskManager
+    TaskManager --> Database
+    TaskManager ..> Task
