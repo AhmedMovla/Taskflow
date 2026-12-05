@@ -1,0 +1,19 @@
+sequenceDiagram
+    actor User
+    participant CLI
+    participant TaskManager
+    participant Database
+    participant SQLite
+
+    User->>CLI: Select Create Task
+    CLI->>User: Request task information
+    User->>CLI: Enter task information
+    CLI->>TaskManager: create_task()
+    TaskManager->>TaskManager: Validate input
+    TaskManager->>TaskManager: Generate timestamp
+    TaskManager->>Database: execute(INSERT)
+    Database->>SQLite: Insert task
+    SQLite-->>Database: Generated task ID
+    Database-->>TaskManager: Task ID
+    TaskManager-->>CLI: Task created
+    CLI-->>User: Display confirmation

@@ -1,0 +1,28 @@
+sequenceDiagram
+    actor User
+    participant CLI
+    participant TaskManager
+    participant Database
+
+    User->>CLI: Select Change Status
+    CLI->>User: Request task ID and status
+    User->>CLI: Enter ID and status
+    CLI->>TaskManager: change_status(id, status)
+
+    alt Invalid status
+        TaskManager-->>CLI: Validation error
+        CLI-->>User: Invalid status message
+    else Valid status
+        TaskManager->>Database: fetch_one(SELECT)
+        Database-->>TaskManager: Query result
+
+        alt Task does not exist
+            TaskManager-->>CLI: Task not found
+            CLI-->>User: Display error message
+        else Task exists
+            TaskManager->>Database: execute(UPDATE)
+            Database-->>TaskManager: Update successful
+            TaskManager-->>CLI: Status updated
+            CLI-->>User: Display confirmation
+        end
+    end
