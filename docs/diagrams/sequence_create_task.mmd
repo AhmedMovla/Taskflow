@@ -1,19 +1,28 @@
 sequenceDiagram
     actor User
     participant CLI
+    participant Task
     participant TaskManager
     participant Database
     participant SQLite
 
     User->>CLI: Select Create Task
-    CLI->>User: Request task information
+    CLI->>User: Request title and description
     User->>CLI: Enter task information
-    CLI->>TaskManager: create_task()
-    TaskManager->>TaskManager: Validate input
-    TaskManager->>TaskManager: Generate timestamp
-    TaskManager->>Database: execute(INSERT)
-    Database->>SQLite: Insert task
+
+    CLI->>Task: Create Task object
+    Task-->>CLI: Return initialized task
+
+    CLI->>TaskManager: add_task(task)
+    TaskManager->>TaskManager: Validate task
+
+    TaskManager->>Database: execute(query, params)
+    Database->>SQLite: INSERT task
     SQLite-->>Database: Generated task ID
-    Database-->>TaskManager: Task ID
-    TaskManager-->>CLI: Task created
-    CLI-->>User: Display confirmation
+    Database->>SQLite: Commit transaction
+    Database->>Database: Close connection
+    Database-->>TaskManager: Return task ID
+
+    TaskManager->>TaskManager: Assign ID to task
+    TaskManager-->>CLI: Return task ID
+    CLI-->>User: Display success message and ID

@@ -3,26 +3,38 @@ sequenceDiagram
     participant CLI
     participant TaskManager
     participant Database
+    participant SQLite
 
     User->>CLI: Select Change Status
-    CLI->>User: Request task ID and status
-    User->>CLI: Enter ID and status
-    CLI->>TaskManager: change_status(id, status)
+    CLI->>User: Request task ID
+    User->>CLI: Enter task ID
 
-    alt Invalid status
-        TaskManager-->>CLI: Validation error
-        CLI-->>User: Invalid status message
-    else Valid status
-        TaskManager->>Database: fetch_one(SELECT)
-        Database-->>TaskManager: Query result
+    CLI->>TaskManager: get_task_by_id(task_id)
+    TaskManager->>Database: fetch_one(query, params)
+    Database->>SQLite: SELECT task
+    SQLite-->>Database: Query result
+    Database-->>TaskManager: Return result
+    TaskManager-->>CLI: Return Task or None
 
-        alt Task does not exist
-            TaskManager-->>CLI: Task not found
-            CLI-->>User: Display error message
-        else Task exists
-            TaskManager->>Database: execute(UPDATE)
-            Database-->>TaskManager: Update successful
-            TaskManager-->>CLI: Status updated
-            CLI-->>User: Display confirmation
+    alt Task does not exist
+        CLI-->>User: Display task not found error
+    else Task exists
+        CLI->>User: Display available statuses
+        User->>CLI: Enter new status
+        CLI->>CLI: Set task.status
+        CLI->>TaskManager: update_task(task)
+        TaskManager->>TaskManager: Validate task
+
+        alt Invalid status
+            TaskManager-->>CLI: Raise ValueError
+            CLI-->>User: Display validation error
+        else Valid status
+            TaskManager->>Database: execute(query, params)
+            Database->>SQLite: UPDATE task
+            Database->>SQLite: Commit transaction
+            Database->>Database: Close connection
+            Database-->>TaskManager: Return
+            TaskManager-->>CLI: Return
+            CLI-->>User: Display success message
         end
     end

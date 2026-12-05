@@ -10,10 +10,32 @@ classDiagram
     }
 
     class TaskManager {
-        -Database database
-        +create_task()
+        +Database db
+        +add_task(task)
         +get_all_tasks()
-        +get_task()
+        +get_task_by_id(task_id)
+        +update_task(task)
+        +delete_task(task_id)
+    }
+
+    class Database {
+        -Path _db_path
+        +initialize()
+        +execute(query, params)
+        +fetch_one(query, params)
+        +fetch_all(query, params)
+    }
+
+    class CLI {
+        +TaskManager manager
+        +run()
+        +display_menu()
+        +handle_input(choice)
+        +format_timestamp(timestamp)
+        +create_task()
+        +list_tasks()
+        +get_selected_task()
+        +view_task()
         +assign_task()
         +change_priority()
         +change_status()
@@ -21,21 +43,7 @@ classDiagram
         +delete_task()
     }
 
-    class Database {
-        -str db_path
-        +initialize()
-        +execute()
-        +fetch_one()
-        +fetch_all()
-    }
-
-    class CLI {
-        -TaskManager manager
-        +run()
-        +display_menu()
-        +handle_input()
-    }
-
     CLI --> TaskManager
+    CLI ..> Task
     TaskManager --> Database
     TaskManager ..> Task

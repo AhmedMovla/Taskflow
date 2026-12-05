@@ -2,9 +2,12 @@
 
 ## 1. Architecture Overview
 
-TaskFlow follows a three-layer architecture that separates user interaction, business logic, and data access.
+TaskFlow follows a three-layer architecture that separates
+user interaction, business logic, and data access.
 
-The application operates locally as a standalone command-line application and does not require network connectivity or an external database server.
+The application operates locally as a standalone
+command-line application and does not require network
+connectivity or an external database server.
 
 Diagram: `../diagrams/architecture.png`
 
@@ -17,22 +20,27 @@ Diagram: `../diagrams/architecture.png`
 Responsibilities:
 
 - Display the command-line menu.
-- Collect user input.
+- Collect and process user input.
+- Create Task objects.
 - Display task information.
+- Format creation timestamps for display.
 - Display confirmation and error messages.
 - Request confirmation before deleting tasks.
+- Communicate with the business logic layer.
 
 ### 2.2 Business Logic Layer
 
-**Module:** `src/task_manager.py`
+**Modules:** `src/task_manager.py`, `src/task.py`
 
 Responsibilities:
 
-- Represent task data.
+- Represent task data through the Task class.
+- Maintain task attributes and creation timestamps.
 - Validate task information.
 - Apply business rules.
-- Generate creation timestamps.
-- Manage task creation, assignment, modification, and deletion.
+- Manage task creation, retrieval, assignment,
+  modification, and deletion.
+- Provide a shared update operation for task changes.
 - Communicate with the data access layer.
 
 ### 2.3 Data Access Layer
@@ -45,6 +53,8 @@ Responsibilities:
 - Initialize the database schema.
 - Execute parameterized SQL statements.
 - Retrieve and modify stored records.
+- Commit database transactions.
+- Close database connections after operations.
 - Ensure persistent data storage.
 
 ## 3. Technology Stack
@@ -54,26 +64,36 @@ Responsibilities:
 | Python | Application development |
 | SQLite | Persistent data storage |
 | unittest | Automated testing |
-| coverage | Test coverage measurement |
 | Mermaid | Software design diagrams |
-| Git | Version control |
-| GitHub | Repository hosting |
 | Visual Studio Code | Development environment |
 
 ## 4. Data Flow
 
 1. The user provides input through the command-line interface.
-2. The presentation layer forwards the request to the business logic layer.
-3. The business logic layer validates the request.
-4. The data access layer executes the required database operation.
-5. The result is returned to the business logic layer.
-6. The presentation layer displays the result to the user.
+2. The presentation layer prepares task data and forwards
+   the request to the business logic layer.
+3. The business logic layer performs the required
+   validation and processing.
+4. The data access layer executes the required database
+   operation.
+5. Database changes are committed when necessary,
+   and the connection is closed.
+6. The result is returned to the business logic layer.
+7. The presentation layer displays the result to the user.
 
 ## 5. Error Handling
 
-Invalid user input will be handled through validation and descriptive error messages. Database constraints provide an additional level of data integrity.
+Invalid user input is handled through validation and
+descriptive error messages.
 
-Parameterized SQL statements will be used to prevent SQL injection and safely process user-provided values.
+The CLI handles validation errors and SQLite exceptions
+without terminating the application during normal use.
+
+Database constraints provide an additional level of
+data integrity.
+
+Parameterized SQL statements are used to prevent SQL
+injection through user-provided values.
 
 ## 6. Architectural Justification
 
@@ -85,10 +105,24 @@ The layered architecture was selected because it provides:
 - Reduced coupling between components.
 - Low implementation complexity.
 
-More complex architectures, such as client-server and microservice architectures, were considered unnecessary due to the limited project scope and local operating environment.
+The shared task update operation reduces code duplication
+and centralizes validation.
+
+More complex architectures, such as client-server and
+microservice architectures, were considered unnecessary
+due to the limited project scope and local operating
+environment.
 
 ## 7. Deployment
 
-TaskFlow will run on a local computer with Python installed. SQLite is included in the Python standard library, eliminating the need for a separate database installation.
+TaskFlow runs on a local computer with Python installed.
 
-The database file will be created automatically during application initialization.
+SQLite support is included in the Python standard
+library, eliminating the need for a separate database
+installation.
+
+The database directory, database file, and table are
+created automatically during application initialization.
+
+The application does not require third-party Python
+packages or an internet connection to operate.

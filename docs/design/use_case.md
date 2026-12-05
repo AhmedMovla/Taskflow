@@ -54,7 +54,7 @@
 
 **Main Flow:**
 1. The user selects Change Priority.
-2. The user enters the task ID.
+2. The user enters a task title and optionally a description.
 3. The user selects Low, Medium, or High.
 4. The system validates the selected priority.
 5. The system updates the task and displays a confirmation message.

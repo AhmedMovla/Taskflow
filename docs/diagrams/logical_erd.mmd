@@ -1,10 +1,10 @@
 erDiagram
     TASKS {
-        INTEGER id PK
-        TEXT title "NOT NULL"
+        INTEGER id PK "AUTOINCREMENT"
+        TEXT title "NOT NULL, non-empty"
         TEXT description "Nullable"
         TEXT assignee "Nullable"
-        TEXT priority "Default Medium"
-        TEXT status "Default Open"
-        TEXT created_at "NOT NULL"
+        TEXT priority "NOT NULL, Default Medium, CHECK"
+        TEXT status "NOT NULL, Default Open, CHECK"
+        TEXT created_at "NOT NULL, ISO timestamp"
     }
