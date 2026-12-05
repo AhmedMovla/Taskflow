@@ -1,0 +1,17 @@
+stateDiagram-v2
+    state "In Progress" as InProgress
+
+    [*] --> Open : Create task
+
+    Open --> InProgress
+    Open --> Completed
+
+    InProgress --> Open
+    InProgress --> Completed
+
+    Completed --> Open
+    Completed --> InProgress
+
+    Open --> [*] : Delete
+    InProgress --> [*] : Delete
+    Completed --> [*] : Delete
