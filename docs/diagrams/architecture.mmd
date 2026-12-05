@@ -1,0 +1,23 @@
+flowchart TD
+    User([User])
+
+    subgraph Presentation Layer
+        CLI["CLI - main.py"]
+    end
+
+    subgraph Business Logic Layer
+        TM["TaskManager - task_manager.py"]
+        Task["Task Data Model"]
+    end
+
+    subgraph Data Access Layer
+        DB["Database - database.py"]
+    end
+
+    SQLite[("SQLite - taskflow.db")]
+
+    User <--> CLI
+    CLI <--> TM
+    TM --> Task
+    TM <--> DB
+    DB <--> SQLite
