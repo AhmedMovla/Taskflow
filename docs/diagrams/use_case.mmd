@@ -1,0 +1,24 @@
+flowchart LR
+    User([User])
+
+    subgraph TaskFlow System
+        UC1([UC-01: Create Task])
+        UC2([UC-02: List Tasks])
+        UC3([UC-03: View Task Details])
+        UC4([UC-04: Assign Task])
+        UC5([UC-05: Reassign Task])
+        UC6([UC-06: Change Priority])
+        UC7([UC-07: Change Status])
+        UC8([UC-08: Edit Task])
+        UC9([UC-09: Delete Task])
+    end
+
+    User --- UC1
+    User --- UC2
+    User --- UC3
+    User --- UC4
+    User --- UC5
+    User --- UC6
+    User --- UC7
+    User --- UC8
+    User --- UC9
